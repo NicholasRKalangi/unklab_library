@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unklab Library - Account Management</title>
+    <link rel="stylesheet" href="../../css/library.css">
+    <style>
+        .admin-div {
+            margin: 2rem auto;
+            background-color: #D8D0A8;
+            border: 2px solid black;
+            border-radius: 15px;
+            width: min(900px, 92%);
+            min-height: 420px;
+            padding: 1.5rem;
+            box-sizing: border-box;
+        }
+
+        #account-display {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1rem;
+            width: 100%;
+            max-height: 460px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .account-card {
+            background: #F3E5AB;
+            border: 3px solid black;
+            border-radius: 12px;
+            padding: 1rem;
+            width: min(260px, 100%);
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+        }
+
+        .account-card p {
+            font-size: 18px;
+            margin: 0.5rem 0;
+        }
+
+        .account-card button {
+            width: 100%;
+            padding: 0.7rem;
+            margin-top: 0.6rem;
+            font-family: GNF, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border: 2px solid black;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .account-card .enable-account {
+            background: green;
+        }
+
+        .account-card .disable-account {
+            background: #b5121b;
+        }
+
+        .account-card button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #admin-message {
+            margin-top: 1rem;
+            font-size: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .account-status-enabled {
+            color: green;
+            font-weight: bold;
+        }
+
+        .account-status-disabled {
+            color: #b5121b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="logo-bar">
+        <div class="login-heading">
+            <img
+                src="../../images/unklab_logo.png"
+                alt="Unklab logo"
+                class="main-logo"
+            >
+            <h1>Unklab Library</h1>
+        </div>
+    </header>
+
+    <main class="admin-div">
+        <h2 class="secondary-title">Search account:</h2>
+
+        <div class="search-div">
+            <input
+                type="text"
+                id="admin-search-input"
+                placeholder="Enter username or status..."
+                aria-label="Search accounts"
+            >
+            <button type="button" id="admin-search-submit">
+                Search
+            </button>
+        </div>
+
+        <p id="admin-message" role="status" aria-live="polite"></p>
+
+        <div id="account-display">
+            <p>Loading accounts...</p>
+        </div>
+    </main>
+
+    <a href="../login.html" class="back-btn" id="admin-back-button">
+        <h1>LOG OUT</h1>
+    </a>
+
+    <script src="../../js/admin.js" defer></script>
+</body>
+</html>

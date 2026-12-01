@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/library.css">
+    <title>Unklab Library - Staff</title>
+</head>
+<body>
+    <div class="logo-bar">
+        <div class="login-heading">
+            <img src="../../images/unklab_logo.png" class="main-logo" alt="Unklab logo">
+            <h1>Unklab Library</h1>
+        </div>
+    </div>
+
+    <div class="staff-cd-div">
+        <div class="book-div-staff">
+            <h1 class="secondary-title">Search book:</h1>
+            <div class="search-div">
+                <input type="text" id="pattern-search-input" aria-label="Search books">
+                <button id="pattern-search-submit" type="button">Search</button>
+            </div>
+            <div id="book-display"></div>
+        </div>
+        <div class="staff-add-book-div">
+            <h1 class="secondary-title">Add a book</h1>
+            <div class="book-input"><p>Title:</p><input type="text" id="bookTitle"></div>
+            <div class="book-input"><p>Author:</p><input type="text" id="bookAuthor"></div>
+            <div class="book-input"><p>Status / Room:</p><input type="text" id="bookStatus"></div>
+            <div class="book-input"><p>Book Description:</p><textarea id="bookDescription" rows="4"></textarea></div>
+            <button id="add-book" type="button">ADD BOOK</button>
+        </div>
+    </div>
+
+    <section class="library-extra-section">
+        <h1 class="secondary-title">Books currently borrowed</h1>
+        <div id="borrowed-book-div" class="library-card-list"></div>
+    </section>
+
+    <section id="popular-books-dashboard" class="library-extra-section dashboard-section" aria-labelledby="dashboard-title">
+        <div class="dashboard-header">
+            <h1 id="dashboard-title" class="secondary-title">Frequently borrowed books</h1>
+            <label class="dashboard-period-label">Period:
+                <select id="dashboard-period">
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="365">Last year</option>
+                    <option value="all" selected>All time</option>
+                </select>
+            </label>
+        </div>
+        <div id="dashboard-tiles" class="dashboard-tiles"></div>
+        <h2 class="dashboard-subtitle">Top 10 most borrowed (number of times borrowed)</h2>
+        <div id="dashboard-chart" class="dashboard-chart"></div>
+        <p id="dashboard-rooms" class="dashboard-rooms"></p>
+        <details class="dashboard-table-toggle">
+            <summary>Show as table</summary>
+            <table id="dashboard-table" class="dashboard-table">
+                <thead><tr><th>#</th><th>Title</th><th>Author</th><th>Room</th><th>Times borrowed</th><th>Last borrowed</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </details>
+    </section>
+
+    <section class="library-extra-section">
+        <h1 class="secondary-title">Book donations awaiting approval</h1>
+        <div id="donate-book-div" class="library-card-list"></div>
+    </section>
+
+    <div id="confirmation-dialog" class="dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmation-message" hidden>
+        <div class="dialog-box">
+            <p id="confirmation-message">Are you sure you want to delete this book?</p>
+            <div class="dialog-actions">
+                <button id="dialog-yes" type="button">Yes</button>
+                <button id="dialog-no" type="button">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="borrow-dialog" class="dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="borrow-dialog-title" hidden>
+        <div class="dialog-box">
+            <h2 id="borrow-dialog-title">Borrow book</h2>
+            <label for="borrow-username">Student username or email:</label>
+            <input type="text" id="borrow-username" autocomplete="off">
+            <div class="dialog-actions">
+                <button id="borrow-confirm" type="button">Confirm</button>
+                <button id="borrow-cancel" type="button">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="donation-dialog" class="dialog-overlay" role="dialog" aria-modal="true" aria-labelledby="donation-dialog-title" hidden>
+        <div class="dialog-box">
+            <h2 id="donation-dialog-title">Review donation</h2>
+            <p id="donation-dialog-message">Do you want to approve or reject this donation?</p>
+            <div class="dialog-actions donation-dialog-actions">
+                <button id="donation-approve" type="button">APPROVE</button>
+                <button id="donation-reject" type="button">REJECT</button>
+                <button id="donation-cancel" type="button">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <a class="back-btn" href="./index.html" aria-label="Back"><img src="../../images/left-arrow.png" class="back-btn-logo" alt="Back"></a>
+    <script type="module" src="../../js/staffLibrary.js"></script>
+    <script defer src="../../js/popularBooks.js"></script>
+</body>
+</html>
